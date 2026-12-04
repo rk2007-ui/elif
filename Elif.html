@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Elif's Little Universe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<style>
+/* Layout: one storybook scene per chapter, art above, words below. Single dusk look by choice. */
+:root{color-scheme:dark;--night:#14213f;--dusk:#6b4a78;--sunset:#e8916f;--gold:#f6cd7a;--paper:#f7ead0;--ink:#2d2745;--iznik:#1f5fa8;--teal:#2a9d9b;--tulip:#c93d52}
+body{background:var(--night);color:var(--paper);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;min-height:100%}
+main{max-width:860px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,8vw,3.6rem)}h2{font-size:clamp(1.6rem,5vw,2.3rem);color:var(--gold)}
+p{margin:0;max-width:60ch}
+.scene{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;animation:in .7s ease}
+@keyframes in{from{transform:translateY(12px);opacity:.4}}
+.art{position:relative;width:100%;border-radius:90px 90px 18px 18px;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(var(--night),var(--dusk) 60%,var(--sunset))}
+.art svg{display:block;width:100%;height:auto}
+.tiles{height:26px;width:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26'%3E%3Cpath d='M13 1L25 13 13 25 1 13Z' fill='%231f5fa8'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23f7ead0'/%3E%3Cpath d='M39 22c-9-5-8-13-6-17l3 5 3-7 3 7 3-5c2 4 3 12-6 17z' fill='%232a9d9b'/%3E%3C/svg%3E")}
+.parchment{background:radial-gradient(circle,#fff6df,var(--paper) 55%,#e6cfa0);color:var(--ink);padding:26px 20px;border-radius:6px;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--iznik),0 18px 40px #0007;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100% - 14px,560px);box-sizing:border-box}
+button{font:700 1rem "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.go{background:var(--gold);color:var(--ink);border:0;border-radius:40px;padding:13px 28px;box-shadow:0 0 22px #f6cd7a66}
+.go:hover{filter:brightness(1.08)}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:transparent;color:var(--paper);border:1.5px solid var(--gold);border-radius:30px;padding:9px 16px}
+.chip[aria-pressed=true]{background:var(--iznik);border-color:var(--paper)}
+.note{min-height:96px;justify-content:center}
+.letter{text-align:left;align-self:stretch;margin-inline:auto}
+.ph{border-bottom:2px dashed var(--tulip)}
+.photo{width:min(100%,300px);aspect-ratio:4/3;border:2px dashed var(--iznik);display:grid;place-items:center;padding:8px;box-sizing:border-box;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+nav{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+nav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
+nav button[aria-current=step]{background:var(--gold);color:var(--ink)}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.boat{animation:sail 14s ease-in-out infinite alternate}.boat2{animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes sail{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
+#cat{transition:transform .8s ease}
+.flower{cursor:pointer}.flower .head{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.72);transition:transform .6s}
+.flower.open .head{transform:scale(1.15)}
+#light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,#fff7d6,#f6cd7a 45%,transparent 80%);opacity:0;z-index:20}
+#light.on{animation:burst 2.4s ease}@keyframes burst{35%{opacity:1}}
+#lid{transition:transform .9s;transform-origin:250px 190px}
+.opened #lid{transform:translateY(-62px) scaleY(.65)}
+#gold{opacity:0;transition:opacity .9s}.opened #gold{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<nav id="nav" aria-label="Chapters"></nav>
+<div id="stage" aria-live="polite"></div>
+</main>
+<div id="light"></div>
+<script>
+/* ===== EDIT HERE ===== */
+const CONFIG = {
+  from: "",
+  invitation: ["Dear Elif, I have been thinking about how some of the nicest things in life are not necessarily the grandest ones, but the little things that make an ordinary day feel a little less ordinary. A conversation that goes on longer than expected, a photograph shared from somewhere far away, a book that finds its way into another person's hands, or simply knowing that there is someone on the other side of the world with whom you can exchange thoughts and stories.", "Somewhere along the way, I thought it would be lovely to create something for you. Not just another message or a conventional greeting card, but a little world you could wander through, discover at your own pace and perhaps smile at along the way. I borrowed a little magic from storybooks, a few familiar colours from your beautiful Istanbul, and some thoughts that I wanted to put into words.", "Every lantern, every flower and every little corner of this adventure has been arranged with you in mind. I hope that as you explore this little world, you find a few surprises, a few reasons to laugh, and perhaps a reminder that even across thousands of kilometres, a friendship can make the world feel a little smaller.", "Welcome to your little world, Elif. I made it just for you! ❤️🎀"],
+  memories: [  // photo: paste a data:image/... URI, or leave ""
+    {place:"Careful words", text:"I still remember how you told me that I should be careful with my words because you might use them against me again. 😂 It was such a small, playful moment, but it captures something I enjoy about our conversations. We can discuss serious things, exchange thoughts about life, and then suddenly find ourselves laughing over something completely ordinary. I hope we never lose that little sense of humour.", photo:""},
+    {place:"The Mumbai album", text:"There is something rather wonderful about how Mumbai has slowly become a little familiar to someone living in Istanbul, just as Istanbul has become more than a distant city to me. I remember you telling me that you had started saving my photographs in your favourites and that a little Mumbai album was forming on your phone. I think that is one of my favourite things about our friendship. Two cities, two different shores, and little pieces of each other's worlds travelling across the distance.", photo:""},
+    {place:"The drawing", text:"I want to thank you for such a wonderful drawing , because it really meant a lot to me. I always appreciate the goodness even in chaos and mistakes. That is the theme I want to carry throughout life because it won't make me feel sad about failures.", photo:""},
+    {place:"The friendship trophy", text:"I also want to thank you for the best friendship trophy you gifted to me. We both share that together because that symbolizes the thoughts, ideas and our words of true friendship together.🎁🎀", photo:""}
+  ],
+  flowers: ["One of the things I genuinely admire about you is your ability to listen to a different perspective without immediately dismissing it.", "You have your own opinions, but you are also willing to understand where someone else is coming from.", "I admire your thoughtfulness, your patience and the sincerity with which you approach conversations. It is a lovely quality, and I hope you never lose it.", "May you find beautiful things in ordinary days.", "May your next adventure be even better than you imagined.", "May you always have good reasons to smile."],
+  finalMessage: ["Some of us make the world feel a little brighter by simply accepting the good parts of it, and I hope you know that you are one of those people. I may not always find the perfect words to express how much I appreciate your friendship, but I wanted to create this little world as a reminder that you are valued, remembered and genuinely appreciated.", "Although we come from different places, I think one of the lovely things about friendship is how it can bring people together despite the distance between them. So, from wherever I am to your beautiful Istanbul, I hope this little adventure brings a smile to your face.", "May life bring you countless reasons to smile, dreams worth chasing, places worth discovering and people who appreciate you for exactly who you are.", "And whenever you need a little reminder that someone is glad you're here, remember these words: İyi ki varsın, Elif. I'm glad you exist."],
+  yearAhead: ["As another year slowly draws its curtains, I hope the one waiting ahead feels like opening a beautiful new book, its pages untouched, its possibilities endless, and its story still yours to write.", "I hope this coming year brings you the courage to begin things you have been putting off, the patience to grow through the things that take time, and the unexpected happiness of discovering something wonderful in the most ordinary days. May there be new places to wander, books that leave you thinking long after the final page, conversations that make you lose track of time, and mornings that give you a reason to look forward to what comes next.", "And when the year does not go quite as planned, I hope you remember that not every beautiful story follows a straight path. Some of its loveliest chapters begin with an unexpected turn, a quiet change of direction, or simply the decision to try again. May Istanbul give you countless beautiful sunsets, may the Bosphorus witness many of your happiest moments, and may wherever life takes you always feel like somewhere worth discovering.", "Here's to fresh beginnings, little adventures, dreams that find their way into reality, and a year that gives you many reasons to say, \"I'm glad I lived that.\" İyi ki varsın, Elif. May the next chapter be a beautiful one."]
+};
+/* ===== End of editable part ===== */
+
+const t = s => s.replace(/\[([^\]]*)\]/g,'<span class="ph">[$1]</span>');
+const paras = a => a.map(p=>`<p class="letter">${t(p)}</p>`).join('');
+const sign = () => CONFIG.from ? `<p>With warm wishes, ${t(CONFIG.from)}</p>` : '';
+const stars = Array.from({length:55},(_,i)=>`<circle cx="${(i*137)%500}" cy="${(i*61)%150}" r="${i%7?1:2}" fill="#fff6df" class="${i%4?'':'glow'}"/>`).join('');
+const lamp = (x,y,s=1,c='#c93d52') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cy="20" r="30" fill="#f6cd7a" opacity=".22" class="glow"/><path d="M0-18V0" stroke="#f6cd7a" stroke-width="1.5"/><path d="M-7 0H7L13 18Q12 32 0 36Q-12 32-13 18Z" fill="#f6cd7a"/><path d="M0 4l6 8-6 8-6-8zM-10 20l6 2-2 8zM10 20l-6 2 2 8z" fill="${c}"/><path d="M0 22l4 6-4 6-4-6z" fill="#1f5fa8"/><path d="M-8 0Q0-9 8 0M-5 36H5L0 43Z" fill="#b98a3e" stroke="#b98a3e"/></g>`;
+const tower = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0L-18-95H18L22 0Z" fill="#d9bd98"/><rect x="-24" y="-105" width="48" height="12" fill="#a98a72"/><rect x="-18" y="-127" width="36" height="22" fill="#d9bd98"/><path d="M-23-127L0-175L23-127Z" fill="#35506f"/><path d="M-4-157L25-180" stroke="#f6cd7a" stroke-width="7"/><circle cx="29" cy="-183" r="6" fill="#fff6df" class="glow"/><g fill="#f6cd7a">${[-12,-2,8].map(a=>`<path d="M${a}-109v-12q3-5 6 0v12z"/>`).join('')}<path d="M-4-60v-11q4-6 8 0v11zM-4-28v-11q4-6 8 0v11z"/></g></g>`;
+const houses = (x0,y,n) => Array.from({length:n},(_,i)=>{const x=x0+i*30,h=28+(i*17)%34;return `<path d="M${x} ${y}V${y-h}l15-13 16 13V${y}z" fill="${['#8d4f68','#b96a62','#5a4a76'][i%3]}"/><rect x="${x+11}" y="${y-h+10}" width="8" height="11" fill="#f6cd7a"/>`}).join('');
+const bridge = y => `<g fill="none" stroke="#f7ead0" stroke-width="3"><path d="M120 ${y}H500M210 ${y+8}V${y-62}M410 ${y+8}V${y-62}"/><path d="M120 ${y}Q180 ${y-15} 210 ${y-60}Q310 ${y+45} 410 ${y-60}Q450 ${y-15} 500 ${y}"/></g>`+Array.from({length:19},(_,i)=>`<circle cx="${130+i*20}" cy="${y}" r="3" fill="#f6cd7a" class="${i%2?'glow':''}"/>`).join('');
+const boat = (x,y,c='') => `<g class="boat ${c}"><path d="M${x} ${y}h46l-9 12h-29z" fill="#c93d52"/><path d="M${x+22} ${y}v-27l19 23z" fill="#f7ead0"/></g>`;
+const water = y => `<rect y="${y}" width="500" height="200" fill="#23527c"/>`+Array.from({length:16},(_,i)=>`<path d="M${(i*97)%470} ${y+12+(i*23)%80}q10-5 20 0t20 0" fill="none" stroke="#7fc4c9" opacity=".5"/>`).join('');
+const cat = `<path d="M17 24q28 4 20-22" fill="none" stroke="#e59a54" stroke-width="8" stroke-linecap="round"/><ellipse cy="18" rx="22" ry="19" fill="#e59a54"/><ellipse cy="23" rx="11" ry="13" fill="#fff0d8"/><path d="M-19-9l1-28 14 14h8l14-14 1 28q-3 15-19 15t-19-15z" fill="#e59a54"/><path d="M-6-22v8M0-23v9M6-22v8" stroke="#b86c34" stroke-width="2"/><circle cx="-8" cy="-8" r="3" fill="#2d2745"/><circle cx="8" cy="-8" r="3" fill="#2d2745"/><path d="M-3-2h6L0 1zM0 1q-3 5-7 2M0 1q3 5 7 2M-12 0l-16-3M-12 3l-15 3M12 0l16-3M12 3l15 3" stroke="#2d2745" fill="none"/>`;
+const svg = (h,body,label) => `<div class="art"><svg viewBox="0 0 500 ${h}" role="img" aria-label="${label}">${stars}${body}</svg></div>`;
+const next = (i,label) => `<button class="go" data-go="${i}">${label}</button>`;
+
+const chapters = [
+ ()=>`${svg(280,`<circle cx="410" cy="65" r="24" fill="#fff0c4"/>${bridge(213)}${houses(0,235,6)}${tower(95,215)}${houses(350,235,5)}${water(232)}${boat(200,248)}${lamp(160,45,1)}${lamp(325,30,.8,'#2a9d9b')}`,'A starry evening skyline with a lit bridge, rooftops and a tower observatory')}
+ <div class="tiles"></div><div class="parchment"><p>An invitation for</p><h1 lang="tr">Merhaba, Elif! <svg width="28" height="62" viewBox="-15 -20 30 66" aria-hidden="true">${lamp(0,0)}</svg></h1>${paras(CONFIG.invitation)}${sign()}${next(1,'Open the storybook')}</div>`,
+ ()=>`<h2>The Forgotten Kingdom</h2><p><span lang="tr">Hoş geldin!</span> This map has been waiting for its hero. Touch a place to explore it.</p>
+ ${svg(340,`<path d="M0 105Q130 90 185 155T150 340H0Z" fill="#5f7e63"/><path d="M500 95Q345 105 335 180T385 340H500Z" fill="#77885c"/><path d="M185 155Q150 235 150 340H385Q335 260 335 180Q270 120 185 155Z" fill="#23527c"/>${houses(5,300,4)}${tower(80,240,.85)}${houses(390,270,3)}${bridge(180)}${boat(230,235)}${boat(245,295,'boat2')}${lamp(450,120,.7)}<g transform="translate(155 138)"><circle r="9" fill="#c93d52" stroke="#fff" stroke-width="3"/><text y="-17" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Elif</text></g><g fill="#f7ead0" font-size="14" font-style="italic"><text x="20" y="325">European shore</text><text x="385" y="325">Asian shore</text></g>`,'Fantasy map of the Bosphorus with a bridge, boats and an observatory')}
+ <div class="row">${['The Observatory','The Lantern Bridge','The Little Boats'].map((n,i)=>`<button class="chip" data-map="${i}" aria-pressed="false">${n}</button>`).join('')}</div>
+ <div class="parchment note" id="note"><p>You are standing at the start of the path, Elif.</p></div>${next(2,'Follow the path to the forest')}`,
+ ()=>`<h2>The Forest of Little Things</h2><p>A friendly cat would like to show you around. Choose a hiding place and it will lead the way.</p>
+ ${svg(270,`${Array.from({length:11},(_,i)=>`<path d="M${i*50-25} 235l35-${100+(i*37)%75} 35 ${100+(i*37)%75}z" fill="${i%2?'#1f5d5a':'#2f7468'}"/>`).join('')}<rect y="225" width="500" height="45" fill="#183f45"/>${[65,188,312,435].map((x,i)=>lamp(x,95+(i%2)*28,.9,i%2?'#2a9d9b':'#c93d52')).join('')}<g id="cat" style="transform:translate(250px,215px)">${cat}</g>`,'A lantern-lit forest with an orange cat')}
+ <div class="row">${CONFIG.memories.map((m,i)=>`<button class="chip" data-mem="${i}" aria-pressed="false">${m.place}</button>`).join('')}</div>
+ <p id="count">0 of ${CONFIG.memories.length} little things found</p><div class="parchment note" id="note"><p>The cat is waiting patiently. Mostly.</p></div>${next(3,'Walk on to the garden')}`,
+ ()=>`<h2>The Garden of Wishes</h2><p>Every tulip is holding something for you. Touch one to help it bloom.</p>
+ ${svg(270,`<circle cx="250" cy="190" r="70" fill="#f6cd7a" opacity=".35"/><path d="M0 220Q120 190 250 220T500 215V270H0Z" fill="#276456"/>${CONFIG.flowers.map((_,i)=>{const x=48+i*81,y=130+(i%2)*35,c=['#c93d52','#f08a5d','#8f5bb5','#e2607c','#f6cd7a','#d9485f'][i%6];return `<g class="flower" role="button" tabindex="0" aria-label="Tulip ${i+1}" data-fl="${i}"><rect x="${x-30}" y="${y-65}" width="60" height="140" fill="transparent"/><path d="M${x} ${y}V245M${x} 235q-30-10-25-55q24 15 25 55" stroke="#7fbf7a" stroke-width="5" fill="#5aa06a"/><g class="head"><path d="M${x} ${y+4}C${x-38} ${y-8} ${x-27} ${y-43} ${x-23} ${y-58}L${x-9} ${y-35}L${x} ${y-65}L${x+9} ${y-35}L${x+23} ${y-58}C${x+27} ${y-43} ${x+38} ${y-8} ${x} ${y+4}Z" fill="${c}" stroke="#f7ead0" stroke-width="1.5"/></g></g>`}).join('')}`,'A garden of six tulips')}
+ <div class="tiles"></div><div class="parchment note" id="note"><p>Choose your first tulip.</p></div>${next(4,'Find the final treasure')}`,
+ ()=>`<h2>The Final Treasure</h2><p>The path ends here, and this chest has your name on it.</p>
+ <div id="chest" style="width:100%">${svg(300,`${lamp(75,60)}${lamp(425,60,1,'#2a9d9b')}<g id="gold"><ellipse cx="250" cy="170" rx="150" ry="110" fill="#f6cd7a" opacity=".45"/><path d="M165 180L110 20H390L335 180Z" fill="#fff0b8" opacity=".5"/></g><rect x="145" y="180" width="210" height="95" rx="8" fill="#7a3e45" stroke="#f6cd7a" stroke-width="4"/><g id="lid"><path d="M145 182v-22q105-65 210 0v22z" fill="#93494c" stroke="#f6cd7a" stroke-width="4"/><path d="M250 138l14 16-14 16-14-16z" fill="#2a9d9b"/></g>${[180,250,320].map(x=>`<path d="M${x} 200l26 27-26 27-26-27z" fill="#1f5fa8" stroke="#f7ead0" stroke-width="2"/><circle cx="${x}" cy="227" r="8" fill="#f7ead0"/><circle cx="${x}" cy="227" r="3" fill="#c93d52"/>`).join('')}<g transform="translate(405 245)">${cat}</g>`,'A treasure chest with mosaic patterns, watched by the cat')}</div>
+ <button class="go" id="open">Open the treasure</button>
+ <div class="parchment" id="final" hidden><h2 style="color:var(--tulip)" lang="tr">İyi ki varsın.</h2><p><em>I'm glad you're here.</em></p>${paras(CONFIG.finalMessage)}<div class="tiles"></div><h2 style="color:var(--iznik)">For the year ahead</h2>${paras(CONFIG.yearAhead)}${sign()}${next(0,'Read the story again')}</div>`
+];
+
+const stage=document.getElementById('stage'),nav=document.getElementById('nav');
+const names=['Invitation','Forgotten Kingdom','Forest of Little Things','Garden of Wishes','Final Treasure'];
+nav.innerHTML=names.map((n,i)=>`<button data-go="${i}" aria-label="${n}">${i+1}</button>`).join('');
+let found=new Set();
+function show(i){found=new Set();stage.innerHTML=`<section class="scene">${chapters[i]()}</section>`;[...nav.children].forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+const say=h=>document.getElementById('note').innerHTML=h;
+function act(el){
+  const d=el.dataset;
+  if(d.go){show(+d.go);scrollTo(0,0)}
+  if(d.map){el.setAttribute('aria-pressed','true');say(`<p>${["The tower is an observatory now. Its telescope is pointed at whatever wonderful thing comes next for you.","Each light on the bridge between the two shores is a good wish, and there is room for many more.","The boats carry small joys across the water. One of them is headed your way."][d.map]}</p>`)}
+  if(d.mem){const m=CONFIG.memories[d.mem];found.add(d.mem);el.setAttribute('aria-pressed','true');
+    document.getElementById('cat').style.transform=`translate(${[65,188,312,435][d.mem%4]}px,215px)`;
+    say(`${m.photo?`<div class="photo"><img src="${m.photo}" alt="${m.place}"></div>`:''}<p>${t(m.text)}</p>`);
+    document.getElementById('count').textContent=`${found.size} of ${CONFIG.memories.length} little things found`}
+  if(d.fl){el.classList.add('open');say(`<p>${t(CONFIG.flowers[d.fl])}</p>`)}
+  if(el.id==='open'){document.getElementById('chest').classList.add('opened');document.getElementById('light').classList.add('on');el.hidden=true;
+    setTimeout(()=>{document.getElementById('final').hidden=false},900);setTimeout(()=>document.getElementById('light').classList.remove('on'),2500)}
+}
+const pick=e=>e.target.closest('[data-go],[data-map],[data-mem],[data-fl],#open');
+document.addEventListener('click',e=>{const el=pick(e);if(el)act(el)});
+document.addEventListener('keydown',e=>{const el=pick(e);if(el&&el.dataset.fl&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(el)}});
+show(0);
+</script>
+
+</body></html>
